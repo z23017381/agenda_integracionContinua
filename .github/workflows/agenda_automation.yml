@@ -1,0 +1,32 @@
+name: Agenda CI
+
+on:
+  push:
+
+env:
+  STUDENT_NAME: "Rene Emiliano"
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+    - name: Clonar repositorio
+      uses: actions/checkout@v4
+
+    - name: Configurar Java
+      uses: actions/setup-java@v4
+      with:
+        distribution: 'temurin'
+        java-version: '25'
+
+    - name: Mostrar mensaje
+      run: echo "Iniciando pruebas de la agenda de $STUDENT_NAME"
+
+    - name: Compilar código
+      run: javac Agenda.java AgendaTest.java
+
+    - name: Ejecutar pruebas
+      run: java AgendaTest
